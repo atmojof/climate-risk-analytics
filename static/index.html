@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndoClimate | Climate Risk Analytics</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Leaflet.js CSS CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- Leaflet.js JS CDN -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body class="bg-[#080C14] text-slate-100 min-h-screen flex flex-col font-['Plus_Jakarta_Sans']">
+
+    <!-- Header -->
+    <header class="bg-[#0B132B] border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <div class="logo-box text-2xl">🌍</div>
+            <div>
+                <h1 class="text-xl font-bold tracking-tight">IndoClimate RiskShield</h1>
+                <p class="text-xs text-slate-400">Localized Climate Vulnerability Index (CVI) & Geospatial Flood Hazard Portal</p>
+            </div>
+        </div>
+        <div class="text-xs text-slate-400">
+            Click anywhere on the map to run localized risk assessment
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex overflow-hidden">
+        
+        <!-- Sidebar Controls & Assessment Results -->
+        <aside class="w-96 bg-[#0E1528] border-r border-slate-800 flex flex-col overflow-y-auto p-6 space-y-6">
+            
+            <!-- Target Selection Coordinates -->
+            <section class="space-y-4">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">🌐 Target Coordinates</h2>
+                <form id="coordinate-form" onsubmit="handleCoordinateSubmit(event)" class="space-y-3">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="latitude" class="text-xs text-slate-400 block mb-1">Latitude</label>
+                            <input type="number" id="latitude" step="0.0001" min="-11.0000" max="6.0000" class="w-full bg-[#080C14] border border-slate-700 rounded px-3 py-2 text-sm text-slate-100 outline-none focus:border-teal-500" value="-6.1200" required>
+                        </div>
+                        <div>
+                            <label for="longitude" class="text-xs text-slate-400 block mb-1">Longitude</label>
+                            <input type="number" id="longitude" step="0.0001" min="95.0000" max="141.0000" class="w-full bg-[#080C14] border border-slate-700 rounded px-3 py-2 text-sm text-slate-100 outline-none focus:border-teal-500" value="106.7900" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-teal-600 hover:bg-teal-500 text-white font-semibold rounded py-2 text-sm transition shadow-lg shadow-teal-900/20">Assess Climate Vulnerability</button>
+                </form>
+            </section>
+
+            <hr class="border-slate-800">
+
+            <!-- Result Metrics -->
+            <section id="results-panel" class="space-y-5 hidden">
+                <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-400">📊 Climate Risk Assessment</h2>
+                
+                <!-- Circular/Box Score Indicator -->
+                <div class="bg-[#111A35] rounded-xl p-5 border border-slate-800 text-center space-y-2">
+                    <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Vulnerability Index (CVI)</div>
+                    <div class="text-5xl font-bold" id="cvi-value">-</div>
+                    <div class="text-sm font-bold uppercase" id="cvi-rating">-</div>
+                </div>
+
+                <!-- Geological details -->
+                <div class="space-y-3">
+                    <div class="flex justify-between text-sm py-2 border-b border-slate-800">
+                        <span class="text-slate-400">Est. Elevation:</span>
+                        <strong id="elev-val">- m</strong>
+                    </div>
+                    <div class="flex justify-between text-sm py-2 border-b border-slate-800">
+                        <span class="text-slate-400">Land Subsidence:</span>
+                        <strong id="subsidence-val">- cm/yr</strong>
+                    </div>
+                    <div class="flex justify-between text-sm py-2 border-b border-slate-800">
+                        <span class="text-slate-400">Nearest Weather Station:</span>
+                        <strong id="station-val">-</strong>
+                    </div>
+                </div>
+
+                <!-- Mitigation Strategies -->
+                <div class="space-y-3">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">🛡️ Required Adaptation Actions</h3>
+                    <ul class="text-xs text-slate-400 list-disc ps-4 space-y-1" id="mitigations-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Placeholder if no results yet -->
+            <div id="results-placeholder" class="text-center text-slate-500 py-12 text-sm">
+                <p>Click on the Leaflet map or enter coordinates to compute the localized Climate Vulnerability Index.</p>
+            </div>
+            
+        </aside>
+
+        <!-- Leaflet Map Container -->
+        <div id="map" class="flex-1 bg-[#0A0F1D]"></div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
